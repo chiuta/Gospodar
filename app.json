@@ -3,7 +3,7 @@
   "slug": "gospodar",
   "name": "Gospodar",
   "version": "2.4.3",
-  "updated": "2026-11-20",
+  "updated": "2026-11-22",
   "description": "Gospodar: buget de gospodărie local, cu conturi, categorii, import CSV cu asistent de mapare, reguli de categorizare, bugete lunare, rapoarte și calculatoare cu formule transparente. Rulează local, nu trimite nimic.",
   "egress": [],
   "permissions": [
@@ -16,8 +16,8 @@
     "BroadcastChannel"
   ],
   "storageKeys": [],
-  "sizeBytes": 971325,
-  "sha256": "e05fcebc363d5037385422ca08861a8dbb28048fbbbcd5dddb6626881637899f",
+  "sizeBytes": 971385,
+  "sha256": "cbe49a39bed590e20b7379c3b77b5ba4b8176f6b52447aeae4f65e1e7ee6f303",
   "csp": {
     "present": true,
     "directives": {
@@ -33,7 +33,8 @@
       "frame-src": "'none'",
       "object-src": "'none'",
       "worker-src": "'self' blob:",
-      "manifest-src": "'self'"
+      "manifest-src": "'self'",
+      "upgrade-insecure-requests": "''"
     },
     "scriptInline": "hash",
     "connect": "'none'"
