@@ -2,7 +2,7 @@
 
 [English](README.md) · **Română** · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versiune:** 2.4.3 · **Ultima actualizare:** 2026-11-22
+**Versiune:** 2.5.0 · **Ultima actualizare:** 2026-11-29
 
 **Stare:** stabil · **Offline:** complet
 
@@ -27,6 +27,7 @@ Gospodar este un buget de gospodărie care rulează local, într-un singur fiși
 - **Prognoză** (nou în 2.0.0): soldul total estimat lună cu lună (3/6/12 luni) din soldul de azi, recurențe, operațiuni deja datate în viitor și, opțional, media lunară a mișcărilor neperiodice din ultimele luni; avertizează dacă soldul devine negativ; grafic, tabel și export CSV. Estimare orientativă, nu sfat financiar.
 - **Recurente:** chirie, salariu, abonamente (zilnic/săptămânal/lunar/anual, interval, sfârșit, suspendare). Scadențele **nu se înregistrează singure**: un clic le înregistrează. Proiecția pentru luna următoare arată scadențele și netul proiectat.
 - **Bugete:** limită lunară pe categorie (bugetul unei categorii principale include subcategoriile), bară de progres, text de stare (în limită / aproape de limită ≥ 80 % / depășit) și o listă de avertizări.
+- **Obiective de economisie (2.5.0):** sumă țintă, termen opțional și contribuții manuale sau un cont legat (progres = soldul lui în moneda de bază). Arată ce a rămas și suma de pus deoparte pe lună = rest ÷ luni întregi rămase, rotunjit în sus; fără dobânzi, comisioane sau impozite, orientativ.
 - **Rapoarte:** cheltuieli pe categorii, evoluție lunară (12 luni), flux de numerar cu soldul total la sfârșit de lună, top comercianți, comparație lună cu lună, sold pe cont; fiecare grafic are titlu, descriere și tabel. **Tipărire raport lunar** (CSS de tipărire).
 - **Calculatoare:** rată credit (anuitate și rate egale de principal, grafic și grafic complet de amortizare), dobândă compusă cu depuneri lunare, obiectiv de economisire, actualizare cu inflația (rata o introduci tu), TVA (adăugare/scoatere, cota introdusă de tine), conversie valutară (cursul îl introduci tu). Fiecare arată formulele, pașii cu valorile tale, ipotezele și avertismentul că rezultatele sunt orientative.
 - **Setări:** limbă, temă, export/import `.fff.json` (necriptat sau criptat cu parolă), export CSV, criptare, blocare automată, „Șterge tot”.

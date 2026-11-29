@@ -2,6 +2,11 @@
 
 Format: SemVer MAJOR.MINOR.PATCH. Date: AAAA-LL-ZZ.
 
+## 2.5.0 — 2026-11-29
+
+- **Obiective de economisire** (vizualizare nouă „Obiective”): nume, sumă țintă, termen opțional, contribuții manuale sau cont legat (progres = soldul contului convertit în moneda de bază; fără curs introdus, apare un avertisment). Se afișează ce a rămas, bara de progres (cu `role="progressbar"`) și suma lunară de pus deoparte = rest ÷ luni întregi rămase, rotunjit în sus, fără dobânzi, comisioane sau impozite (orientativ). Date noi în `.fff.json`: `goals`; seturile vechi se migrează cu listă goală. Texte noi în 8 limbi (cele neromâne, asistate de AI, nevalidate de vorbitori nativi).
+- Teste noi: `tests/goals.test.mjs`.
+
 ## 2.4.3 — 2026-11-20
 
 - fff-kit 1.8.1: când `localStorage`/`sessionStorage` aruncă sau lipsesc (cookie-uri și date de site blocate, WebView fără stocare, `<iframe sandbox>`), kitul pune în loc o stocare în memorie, iar pagina pornește în loc să se oprească; datele nu se păstrează după închiderea paginii

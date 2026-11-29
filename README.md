@@ -2,7 +2,7 @@
 
 **English** · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version:** 2.4.3 · **Last updated:** 2026-11-22
+**Version:** 2.5.0 · **Last updated:** 2026-11-29
 
 **Status:** stable · **Offline:** complete
 
@@ -25,6 +25,7 @@ Gospodar is a household budget that runs locally, in a single HTML file, with no
 - **Categorisation rules:** "contains" (terms separated by `;`, diacritics-insensitive) or a regular expression, plus amount between (absolute value), type, account, assigned category and added tags. The first rule that matches wins; the order is changed with ↑ ↓. They are applied on import, on quick add and on demand (to uncategorised or to all), with a preview of the effect and undo.
 - **Recurring:** rent, salary, subscriptions (daily/weekly/monthly/yearly, interval, end, pause). Due items are **not recorded automatically**: one click records them. The projection for the next month shows the due items and the projected net.
 - **Budgets:** monthly limit per category (a main category's budget includes its subcategories), progress bar, status text (within limit / near limit ≥ 80% / exceeded) and a list of warnings.
+- **Savings goals (2.5.0):** a target amount, an optional deadline, and either manual contributions or a linked account (progress = its balance in the base currency). Shows what remains and the amount to set aside per month = remainder ÷ whole months left, rounded up; no interest, fees or taxes, indicative only.
 - **Reports:** expenses by category, monthly trend (12 months), cash flow with the total balance at month end, top merchants, month-over-month comparison, balance per account; each chart has a title, a description and a table. **Print monthly report** (print CSS).
 - **Calculators:** loan payment (annuity and equal principal instalments, chart and full amortisation schedule), compound interest with monthly deposits, savings goal, inflation adjustment (you enter the rate), VAT (add/remove, rate entered by you), currency conversion (you enter the rate). Each shows the formulas, the steps with your values, the assumptions and the warning that results are indicative.
 - **Settings:** language, theme, `.fff.json` export/import (unencrypted or password-encrypted), CSV export, encryption, auto-lock, "Delete all".

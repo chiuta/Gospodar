@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Español** · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versión:** 2.4.3 · **Última actualización:** 2026-11-22
+**Versión:** 2.5.0 · **Última actualización:** 2026-11-29
 
 **Estado:** estable · **Sin conexión:** completo
 
@@ -25,6 +25,7 @@ Gospodar es un presupuesto doméstico que se ejecuta en local, en un único arch
 - **Reglas de categorización:** «contiene» (términos separados por `;`, sin distinguir diacríticos) o expresión regular, además de importe entre (valor absoluto), tipo, cuenta, categoría asignada y etiquetas añadidas. Gana la primera regla que coincide; el orden se cambia con ↑ ↓. Se aplican al importar, en el alta rápida y a petición (a las no categorizadas o a todas), con vista previa del efecto y deshacer.
 - **Recurrentes:** alquiler, salario, suscripciones (diaria/semanal/mensual/anual, intervalo, fin, suspensión). Los vencimientos **no se registran solos**: un clic los registra. La proyección del mes siguiente muestra los vencimientos y el neto proyectado.
 - **Presupuestos:** límite mensual por categoría (el presupuesto de una categoría principal incluye las subcategorías), barra de progreso, texto de estado (dentro del límite / cerca del límite ≥ 80 % / superado) y una lista de avisos.
+- **Objetivos de ahorro (2.5.0):** importe objetivo, plazo opcional y aportaciones manuales o una cuenta vinculada (progreso = su saldo en la moneda base). Muestra lo que falta y el importe mensual = resto ÷ meses completos restantes, redondeado al alza; sin intereses, comisiones ni impuestos, orientativo.
 - **Informes:** gastos por categoría, evolución mensual (12 meses), flujo de caja con el saldo total a fin de mes, principales comercios, comparación mes a mes, saldo por cuenta; cada gráfico tiene título, descripción y tabla. **Impresión del informe mensual** (CSS de impresión).
 - **Calculadoras:** cuota de préstamo (anualidad y cuotas de principal iguales, gráfico y cuadro de amortización completo), interés compuesto con aportaciones mensuales, objetivo de ahorro, actualización por inflación (la tasa la introduces tú), IVA (añadir/quitar, tipo introducido por ti), conversión de divisas (el tipo lo introduces tú). Cada una muestra las fórmulas, los pasos con tus valores, los supuestos y la advertencia de que los resultados son orientativos.
 - **Ajustes:** idioma, tema, exportación/importación `.fff.json` (sin cifrar o cifrado con contraseña), exportación CSV, cifrado, bloqueo automático, «Borrar todo».

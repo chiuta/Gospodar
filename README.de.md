@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · **Deutsch** · [Magyar](README.hu.md)
 
-**Version:** 2.4.3 · **Zuletzt aktualisiert:** 2026-11-22
+**Version:** 2.5.0 · **Zuletzt aktualisiert:** 2026-11-29
 
 **Status:** stabil · **Offline:** vollständig
 
@@ -25,6 +25,7 @@ Gospodar ist ein Haushaltsbuch, das lokal in einer einzigen HTML-Datei läuft, o
 - **Kategorisierungsregeln:** „enthält“ (durch `;` getrennte Begriffe, ohne Beachtung von Diakritika) oder regulärer Ausdruck, dazu Betrag zwischen (Absolutwert), Typ, Konto, zugewiesene Kategorie und hinzugefügte Tags. Die erste passende Regel gewinnt; die Reihenfolge wird mit ↑ ↓ geändert. Sie werden beim Import, bei der Schnelleingabe und auf Anforderung (auf nicht kategorisierte oder alle) angewendet, mit Vorschau der Wirkung und Rückgängig-Funktion.
 - **Wiederkehrende:** Miete, Gehalt, Abonnements (täglich/wöchentlich/monatlich/jährlich, Intervall, Ende, Pausierung). Fällige Posten werden **nicht automatisch gebucht**: Ein Klick bucht sie. Die Prognose für den Folgemonat zeigt die fälligen Posten und das prognostizierte Netto.
 - **Budgets:** Monatslimit je Kategorie (das Budget einer Hauptkategorie schließt die Unterkategorien ein), Fortschrittsbalken, Statustext (im Limit / nahe am Limit ≥ 80 % / überschritten) und eine Warnliste.
+- **Sparziele (2.5.0):** Zielbetrag, optionaler Termin und manuelle Einzahlungen oder ein verknüpftes Konto (Fortschritt = dessen Saldo in der Basiswährung). Zeigt den Rest und den Monatsbetrag = Rest ÷ volle Restmonate, aufgerundet; ohne Zinsen, Gebühren oder Steuern, nur Richtwert.
 - **Berichte:** Ausgaben nach Kategorie, monatliche Entwicklung (12 Monate), Cashflow mit dem Gesamtsaldo zum Monatsende, Top-Händler, Monat-zu-Monat-Vergleich, Saldo pro Konto; jedes Diagramm hat einen Titel, eine Beschreibung und eine Tabelle. **Monatsbericht drucken** (Druck-CSS).
 - **Rechner:** Kreditrate (Annuität und gleichbleibende Tilgungsraten, Diagramm und vollständiger Tilgungsplan), Zinseszins mit monatlichen Einzahlungen, Sparziel, Inflationsanpassung (den Satz gibst du ein), MwSt. (aufschlagen/herausrechnen, von dir eingegebener Satz), Währungsumrechnung (den Kurs gibst du ein). Jeder zeigt die Formeln, die Schritte mit deinen Werten, die Annahmen und den Hinweis, dass die Ergebnisse nur Richtwerte sind.
 - **Einstellungen:** Sprache, Design, `.fff.json`-Export/-Import (unverschlüsselt oder passwortverschlüsselt), CSV-Export, Verschlüsselung, automatische Sperre, „Alles löschen“.

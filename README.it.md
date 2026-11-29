@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · **Italiano** · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versione:** 2.4.3 · **Ultimo aggiornamento:** 2026-11-22
+**Versione:** 2.5.0 · **Ultimo aggiornamento:** 2026-11-29
 
 **Stato:** stabile · **Offline:** completo
 
@@ -25,6 +25,7 @@ Gospodar è un budget familiare che funziona in locale, in un unico file HTML, s
 - **Regole di categorizzazione:** «contiene» (termini separati da `;`, senza distinzione dei segni diacritici) oppure espressione regolare, più importo compreso tra (valore assoluto), tipo, conto, categoria assegnata ed etichette aggiunte. Vince la prima regola che corrisponde; l'ordine si cambia con ↑ ↓. Si applicano all'importazione, all'aggiunta rapida e su richiesta (alle non categorizzate o a tutte), con anteprima dell'effetto e annullamento.
 - **Ricorrenti:** affitto, stipendio, abbonamenti (giornaliero/settimanale/mensile/annuale, intervallo, fine, sospensione). Le scadenze **non si registrano da sole**: un clic le registra. La proiezione per il mese successivo mostra le scadenze e il netto previsto.
 - **Budget:** limite mensile per categoria (il budget di una categoria principale include le sottocategorie), barra di avanzamento, testo di stato (entro il limite / vicino al limite ≥ 80% / superato) e un elenco di avvisi.
+- **Obiettivi di risparmio (2.5.0):** importo da raggiungere, scadenza facoltativa, versamenti manuali o conto collegato (avanzamento = il suo saldo nella valuta di base). Mostra il rimanente e l'importo mensile = rimanente ÷ mesi interi rimasti, arrotondato per eccesso; senza interessi, commissioni o imposte, indicativo.
 - **Report:** spese per categoria, andamento mensile (12 mesi), flusso di cassa con il saldo totale a fine mese, principali esercenti, confronto mese su mese, saldo per conto; ogni grafico ha un titolo, una descrizione e una tabella. **Stampa del report mensile** (CSS di stampa).
 - **Calcolatori:** rata del prestito (annualità e quote capitale costanti, grafico e piano di ammortamento completo), interesse composto con versamenti mensili, obiettivo di risparmio, adeguamento all'inflazione (il tasso lo inserisci tu), IVA (aggiunta/scorporo, aliquota inserita da te), conversione valutaria (il tasso lo inserisci tu). Ognuno mostra le formule, i passaggi con i tuoi valori, le ipotesi e l'avviso che i risultati sono indicativi.
 - **Impostazioni:** lingua, tema, esportazione/importazione `.fff.json` (non cifrato o cifrato con password), esportazione CSV, cifratura, blocco automatico, «Elimina tutto».

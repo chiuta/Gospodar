@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · **Français** · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Version :** 2.4.3 · **Dernière mise à jour :** 2026-11-22
+**Version :** 2.5.0 · **Dernière mise à jour :** 2026-11-29
 
 **État :** stable · **Hors ligne :** complet
 
@@ -25,6 +25,7 @@ Gospodar est un budget de ménage qui s'exécute localement, dans un seul fichie
 - **Règles de catégorisation :** « contient » (termes séparés par `;`, insensible aux diacritiques) ou expression régulière, plus montant compris entre (valeur absolue), type, compte, catégorie attribuée et étiquettes ajoutées. La première règle qui correspond l'emporte ; l'ordre se change avec ↑ ↓. Elles s'appliquent à l'import, à l'ajout rapide et à la demande (aux non catégorisées ou à toutes), avec aperçu de l'effet et annulation.
 - **Récurrentes :** loyer, salaire, abonnements (quotidien/hebdomadaire/mensuel/annuel, intervalle, fin, suspension). Les échéances **ne s'enregistrent pas toutes seules** : un clic les enregistre. La projection du mois suivant montre les échéances et le net projeté.
 - **Budgets :** plafond mensuel par catégorie (le budget d'une catégorie principale inclut ses sous-catégories), barre de progression, texte d'état (dans la limite / proche de la limite ≥ 80 % / dépassé) et liste d'avertissements.
+- **Objectifs d'épargne (2.5.0) :** montant cible, échéance facultative, versements manuels ou compte lié (progression = son solde dans la devise de base). Affiche le restant et le montant mensuel = restant ÷ mois entiers restants, arrondi au supérieur ; sans intérêts, frais ni impôts, indicatif.
 - **Rapports :** dépenses par catégorie, évolution mensuelle (12 mois), flux de trésorerie avec le solde total en fin de mois, principaux commerçants, comparaison mois par mois, solde par compte ; chaque graphique a un titre, une description et un tableau. **Impression du rapport mensuel** (CSS d'impression).
 - **Calculateurs :** mensualité de crédit (annuité et amortissements constants, graphique et tableau d'amortissement complet), intérêts composés avec versements mensuels, objectif d'épargne, actualisation selon l'inflation (vous saisissez le taux), TVA (ajout/retrait, taux saisi par vous), conversion de devises (vous saisissez le taux). Chacun montre les formules, les étapes avec vos valeurs, les hypothèses et l'avertissement que les résultats sont indicatifs.
 - **Paramètres :** langue, thème, export/import `.fff.json` (non chiffré ou chiffré par mot de passe), export CSV, chiffrement, verrouillage automatique, « Tout supprimer ».

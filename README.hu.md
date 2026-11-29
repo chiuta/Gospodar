@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · **Magyar**
 
-**Verzió:** 2.4.3 · **Utolsó frissítés:** 2026-11-22
+**Verzió:** 2.5.0 · **Utolsó frissítés:** 2026-11-29
 
 **Állapot:** stabil · **Offline:** teljes
 
@@ -25,6 +25,7 @@ A Gospodar egy háztartási költségvetés, amely helyben fut, egyetlen HTML-f�
 - **Kategorizálási szabályok:** „tartalmazza” (`;`-vel elválasztott kifejezések, ékezetfüggetlenül) vagy reguláris kifejezés, továbbá összeg közötte (abszolút érték), típus, számla, hozzárendelt kategória és hozzáadott címkék. Az első egyező szabály nyer; a sorrend a ↑ ↓ gombokkal módosítható. Alkalmazásuk importáláskor, gyors hozzáadáskor és kérésre (a nem kategorizáltakra vagy mindenre) történik, a hatás előnézetével és visszavonással.
 - **Ismétlődők:** lakbér, fizetés, előfizetések (napi/heti/havi/éves, időköz, vég, felfüggesztés). Az esedékes tételeket **nem rögzíti magától**: egy kattintás rögzíti őket. A következő hónapra szóló előrejelzés megmutatja az esedékes tételeket és a várható nettót.
 - **Költségvetések:** havi limit kategóriánként (a főkategória költségvetése tartalmazza az alkategóriákat), folyamatjelző sáv, állapotszöveg (limiten belül / limit közelében ≥ 80% / túllépve) és figyelmeztetések listája.
+- **Megtakarítási célok (2.5.0):** célösszeg, opcionális határidő, kézi befizetések vagy kapcsolt számla (haladás = a számla egyenlege az alapvalutában). Megmutatja a hátralévő összeget és a havi összeget = hátralék ÷ hátralévő egész hónapok, felfelé kerekítve; kamat, díj és adó nélkül, tájékoztató jellegű.
 - **Jelentések:** kiadások kategóriák szerint, havi alakulás (12 hónap), pénzforgalom a hónap végi összegyenleggel, legnagyobb kereskedők, hónapról hónapra összehasonlítás, számlánkénti egyenleg; minden diagramnak van címe, leírása és táblázata. **Havi jelentés nyomtatása** (nyomtatási CSS).
 - **Számológépek:** hiteltörlesztő részlet (annuitás és egyenlő tőketörlesztés, diagram és teljes törlesztési terv), kamatos kamat havi befizetésekkel, megtakarítási cél, inflációs korrekció (a kamatlábat te adod meg), ÁFA (hozzáadás/levonás, a te általad megadott kulcs), pénzváltás (az árfolyamot te adod meg). Mindegyik megmutatja a képleteket, a lépéseket a te értékeiddel, a feltevéseket és a figyelmeztetést, hogy az eredmények tájékoztató jellegűek.
 - **Beállítások:** nyelv, téma, `.fff.json` export/import (titkosítatlan vagy jelszóval titkosított), CSV-export, titkosítás, automatikus zárolás, „Minden törlése”.

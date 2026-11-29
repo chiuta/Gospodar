@@ -2,7 +2,7 @@
 
 [English](README.md) · [Română](README.ro.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Español](README.es.md) · **Português** · [Deutsch](README.de.md) · [Magyar](README.hu.md)
 
-**Versão:** 2.4.3 · **Última atualização:** 2026-11-22
+**Versão:** 2.5.0 · **Última atualização:** 2026-11-29
 
 **Estado:** estável · **Offline:** completo
 
@@ -25,6 +25,7 @@ O Gospodar é um orçamento doméstico que funciona localmente, num único fiche
 - **Regras de categorização:** «contém» (termos separados por `;`, sem distinção de diacríticos) ou expressão regular, mais montante entre (valor absoluto), tipo, conta, categoria atribuída e etiquetas adicionadas. Ganha a primeira regra que corresponde; a ordem altera-se com ↑ ↓. Aplicam-se na importação, na adição rápida e a pedido (às não categorizadas ou a todas), com pré-visualização do efeito e anulação.
 - **Recorrentes:** renda, salário, subscrições (diária/semanal/mensal/anual, intervalo, fim, suspensão). Os vencimentos **não se registam sozinhos**: um clique regista-os. A projeção para o mês seguinte mostra os vencimentos e o saldo líquido projetado.
 - **Orçamentos:** limite mensal por categoria (o orçamento de uma categoria principal inclui as subcategorias), barra de progresso, texto de estado (dentro do limite / perto do limite ≥ 80% / excedido) e uma lista de avisos.
+- **Objetivos de poupança (2.5.0):** montante-alvo, prazo opcional e contribuições manuais ou uma conta associada (progresso = o seu saldo na moeda base). Mostra o que falta e o valor mensal = resto ÷ meses inteiros restantes, arredondado por excesso; sem juros, comissões nem impostos, indicativo.
 - **Relatórios:** despesas por categoria, evolução mensal (12 meses), fluxo de caixa com o saldo total no fim do mês, principais comerciantes, comparação mês a mês, saldo por conta; cada gráfico tem título, descrição e tabela. **Impressão do relatório mensal** (CSS de impressão).
 - **Calculadoras:** prestação de empréstimo (anuidade e amortizações de capital constantes, gráfico e mapa de amortização completo), juro composto com depósitos mensais, objetivo de poupança, atualização pela inflação (a taxa é introduzida por si), IVA (adicionar/retirar, taxa introduzida por si), conversão cambial (a taxa é introduzida por si). Cada uma mostra as fórmulas, os passos com os seus valores, os pressupostos e o aviso de que os resultados são indicativos.
 - **Definições:** idioma, tema, exportação/importação `.fff.json` (não cifrado ou cifrado com palavra-passe), exportação CSV, cifragem, bloqueio automático, «Apagar tudo».
