@@ -80,7 +80,7 @@ Româna este limba de referință. Engleza este scrisă împreună cu româna, d
 
 ## Licență
 
-MIT — vezi fișierul `LICENSE` din rădăcina depozitului.
+Apache-2.0 — vezi fișierul `LICENSE` din rădăcina depozitului.
 
 ## Istoric
 

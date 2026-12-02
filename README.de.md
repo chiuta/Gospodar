@@ -78,7 +78,7 @@ Rumänisch ist die Referenzsprache. Englisch wurde zusammen mit dem Rumänischen
 
 ## Lizenz
 
-MIT — siehe die Datei `LICENSE` im Stammverzeichnis des Repositorys.
+Apache-2.0 — siehe die Datei `LICENSE` im Stammverzeichnis des Repositorys.
 
 ## Verlauf
 

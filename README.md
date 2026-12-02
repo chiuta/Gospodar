@@ -78,7 +78,7 @@ Romanian is the reference language. English was written together with Romanian, 
 
 ## License
 
-MIT — see the `LICENSE` file at the repository root.
+Apache-2.0 — see the `LICENSE` file at the repository root.
 
 ## History
 

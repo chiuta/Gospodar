@@ -78,7 +78,7 @@ El rumano es el idioma de referencia. El inglés se escribió junto con el ruman
 
 ## Licencia
 
-MIT — véase el archivo `LICENSE` en la raíz del repositorio.
+Apache-2.0 — véase el archivo `LICENSE` en la raíz del repositorio.
 
 ## Historial
 

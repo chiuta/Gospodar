@@ -78,7 +78,7 @@ A román a referencianyelv. Az angol a románnal együtt készült, de anyanyelv
 
 ## Licenc
 
-MIT — lásd a `LICENSE` fájlt a tároló gyökerében.
+Apache-2.0 — lásd a `LICENSE` fájlt a tároló gyökerében.
 
 ## Előzmények
 

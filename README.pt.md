@@ -78,7 +78,7 @@ O romeno é a língua de referência. O inglês foi escrito em conjunto com o ro
 
 ## Licença
 
-MIT — ver o ficheiro `LICENSE` na raiz do repositório.
+Apache-2.0 — ver o ficheiro `LICENSE` na raiz do repositório.
 
 ## Histórico
 

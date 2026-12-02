@@ -78,7 +78,7 @@ Il romeno è la lingua di riferimento. L'inglese è stato scritto insieme al rom
 
 ## Licenza
 
-MIT — vedi il file `LICENSE` nella radice del repository.
+Apache-2.0 — vedi il file `LICENSE` nella radice del repository.
 
 ## Cronologia
 
