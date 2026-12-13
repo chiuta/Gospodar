@@ -320,6 +320,16 @@ await T('tranzacții: adăugare rapidă din tastatură (n), reguli, editare, fil
   await clean(p); await close(p);
 });
 
+await T('scurtătură „/”: focus pe căutarea din tranzacții; ignorată în câmpuri și dialoguri', async () => {
+  const p = await newPage(); await demo(p);
+  await p.locator('body').press('/'); assert.notEqual(await E(p, () => document.activeElement.id), 'f-q', 'în afara listei nu face nimic');
+  await nav(p, 'tx'); await p.locator('body').press('/');
+  assert.equal(await E(p, () => document.activeElement.id), 'f-q');
+  await p.keyboard.type('a/b'); assert.equal(await p.inputValue('#f-q'), 'a/b', '„/” tastat într-un câmp rămâne text');
+  await p.evaluate(() => document.activeElement.blur()); await p.locator('body').press('n'); await p.waitForSelector('dialog[open] #q-amt');
+  await p.keyboard.type('/'); assert.equal(await E(p, () => document.activeElement.id), 'q-amt', 'în dialog „/” nu fură focusul'); await p.keyboard.press('Escape');
+  await clean(p, 'slash'); await close(p);
+});
 await T('bugete: bare de progres, avertizări (aproape / depășit), refunduri', async () => {
   const p = await newPage(); await wipe(p); const a = await mkAcc(p, {name: 'A', cur: 'RON'});
   await E(p, a => { const S = GOSPODAR.S; const c = S.data().cats.find(x => x.name === 'Supermarket').id; S.addTx({date: '2026-10-02', amt: -85000, acc: a, cat: c, desc: 'x'}, true); S.addTx({date: '2026-10-03', amt: -30000, acc: a, cat: c, desc: 'y'}, true); S.addTx({date: '2026-10-04', amt: 5000, acc: a, cat: c, desc: 'rambursare'}, true); S.commit('t'); }, a);

@@ -86,3 +86,5 @@ Apache-2.0 — see the `LICENSE` file at the repository root.
 - 2.1.0 — 2026-10-27: backup reminder, documented encrypted-backup parameters, starter templates for import (Revolut; BT, BCR, ING marked “format to be verified”).
 - 2.0.0 — 2026-10-26: categorisation rules learned from history and a month-by-month balance forecast.
 - 1.0.0 — 2026-10-14: first release.
+
+Shortcut: the `/` key moves focus to the transaction search box.

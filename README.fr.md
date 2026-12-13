@@ -83,3 +83,5 @@ Apache-2.0 — voir le fichier `LICENSE` à la racine du dépôt.
 ## Historique
 
 - 1.0.0 — 2026-10-14 : première version.
+
+Raccourci : la touche `/` place le focus sur la recherche des transactions.

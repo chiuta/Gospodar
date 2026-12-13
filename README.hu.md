@@ -83,3 +83,5 @@ Apache-2.0 — lásd a `LICENSE` fájlt a tároló gyökerében.
 ## Előzmények
 
 - 1.0.0 — 2026-10-14: első verzió.
+
+Gyorsbillentyű: a `/` billentyű a tranzakciókereső mezőre viszi a fókuszt.

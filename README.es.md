@@ -83,3 +83,5 @@ Apache-2.0 — véase el archivo `LICENSE` en la raíz del repositorio.
 ## Historial
 
 - 1.0.0 — 2026-10-14: primera versión.
+
+Atajo: la tecla `/` lleva el foco al buscador de transacciones.

@@ -88,3 +88,5 @@ Apache-2.0 — vezi fișierul `LICENSE` din rădăcina depozitului.
 - 2.1.0 — 2026-10-27: reamintire pentru copia de siguranță, parametrii copiei criptate documentați, șabloane de pornire pentru import (Revolut; BT, BCR, ING marcate „format de verificat”).
 - 2.0.0 — 2026-10-26: reguli de categorizare învățate din istoric și prognoza soldului pe luni.
 - 1.0.0 — 2026-10-14: prima versiune.
+
+Scurtătură: tasta `/` mută focusul în câmpul de căutare al tranzacțiilor.

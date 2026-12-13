@@ -83,3 +83,5 @@ Apache-2.0 — siehe die Datei `LICENSE` im Stammverzeichnis des Repositorys.
 ## Verlauf
 
 - 1.0.0 — 2026-10-14: erste Version.
+
+Tastenkürzel: Die Taste `/` setzt den Fokus auf die Transaktionssuche.

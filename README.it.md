@@ -83,3 +83,5 @@ Apache-2.0 — vedi il file `LICENSE` nella radice del repository.
 ## Cronologia
 
 - 1.0.0 — 2026-10-14: prima versione.
+
+Scorciatoia: il tasto `/` porta il focus sulla ricerca delle transazioni.
