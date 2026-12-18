@@ -16,8 +16,8 @@
     "BroadcastChannel"
   ],
   "storageKeys": [],
-  "sizeBytes": 1030460,
-  "sha256": "69cd44a094d4b88c4d470fb95234744af6b1ec9dd3c3dcb224bee202c67711f1",
+  "sizeBytes": 1031795,
+  "sha256": "0111bad8ea9155a6848bd7a68375fbbe1b76d8b52243c21ad1992d3b1a880795",
   "csp": {
     "present": true,
     "directives": {
