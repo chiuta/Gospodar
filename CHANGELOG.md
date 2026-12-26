@@ -8,6 +8,7 @@ Format: SemVer MAJOR.MINOR.PATCH. Date: AAAA-LL-ZZ.
 - Actualizare automată v2: bara „Este disponibilă o versiune nouă” apare în cele 8 limbi ale interfeței, versiunea nouă se caută la deschidere și la revenirea în filă, iar orice republicare a paginii (nu doar schimbarea numărului de versiune) e detectată; pagina se reîncarcă doar după „Actualizează”.
 - fff-kit 1.8.3 (sursa din hub, reinjectată): modulul bundle — copiile de siguranță salvate sub un slug cu majuscule (18–23 decembrie 2026) sunt recunoscute și aduse la slugul curent, fără suprascriere; modulul history — istoricul (instantaneele) salvat sub un slug cu majuscule (18–23 decembrie 2026) e copiat în baza curentă, fără suprascriere.
 - Teste: scriptul JSON-LD (`application/ld+json`) nu se execută, deci nu mai cere hash CSP în verificarea independentă.
+- Teste: cazul „fără localStorage (blocat)” ignoră doar avertismentul intenționat al kit-ului („[fff] localStorage indisponibil…”); orice altă eroare sau avertisment îl pică în continuare.
 
 ## 2.4.4 — 2026-11-30
 

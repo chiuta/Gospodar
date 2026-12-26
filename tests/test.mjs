@@ -486,7 +486,9 @@ await T('i18n/stocare: fără localStorage (blocat) aplicația rulează', async 
   const ctx = await browser.newContext({viewport: {width: 1280, height: 800}, locale: 'ro-RO'});
   await ctx.addInitScript(() => { Object.defineProperty(window, 'localStorage', {get() { throw new Error('blocat'); }}); });
   const p = await newPage({ctx}); await p.waitForTimeout(200);
-  assert.equal(p.errs.filter(e => !/blocat/.test(e)).length, 0, p.errs.join('|'));
+  // kit-ul fff semnalează intenționat stocarea indisponibilă: doar avertismentul acesta, exact, este așteptat
+  const AVERTISMENT = 'warning: [fff] localStorage indisponibil în acest browser: modificările se păstrează doar până la închiderea paginii';
+  assert.equal(p.errs.filter(e => !/blocat/.test(e) && e !== AVERTISMENT).length, 0, p.errs.join('|'));
   await demo(p); await nav(p, 'rep'); assert.ok(await p.locator('svg.chart').count() > 3);
   await p.selectOption('#langSel', 'fr'); assert.equal(await E(p, () => document.documentElement.lang), 'fr');
   await close(p);
