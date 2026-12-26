@@ -72,7 +72,7 @@ await T('pornire: 0 erori, CSP, fără rețea, meta, versiune, lang', async () =
   assert.match(csp, /connect-src 'none'/); assert.ok(!/unsafe-eval/.test(csp)); assert.ok(!/script-src[^;]*unsafe/.test(csp));
   assert.match(csp, /manifest-src 'self'(;|$)/); assert.match(csp, /worker-src 'self' blob:(;|$)/); assert.match(csp, /img-src 'self' data: blob:/);
   const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
-  const scr = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !/\bsrc=/.test(m[1]) && !/type="application\/json"/.test(m[1]));
+  const scr = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !/\bsrc=/.test(m[1]) && !/type="application\/(?:ld\+)?json"/.test(m[1]));
   assert.ok(scr.length >= 3, 'kit + pwa + aplicație');
   for (const m of scr) assert.ok(csp.includes("'sha256-" + crypto.createHash('sha256').update(m[2], 'utf8').digest('base64') + "'"), 'hash lipsă: ' + m[2].slice(0, 30));
   for (const [mod, a] of [['build.mjs', 'check'], ['pwa/pwa.mjs', 'check']]) { const r = spawnSync(process.execPath, [path.resolve(process.env.FFF_KIT || path.resolve(HERE, '../../../fff-kit'), mod), a, path.resolve(HERE, '..')], {encoding: 'utf8'}); assert.equal(r.status, 0, mod + ' check: ' + r.stdout + r.stderr); }
