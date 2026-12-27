@@ -7890,7 +7890,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <meta name="application-version" content="2.5.1">
 <meta name="last-updated" content="2026-12-27">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-5D4wNA0gquvq7Sf61eBW89gB3HsUgFRodwfD+xqdJ1A=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-rk1tEqPINsoGRgCwen12cpcoXasuC27fzsuWLYZBRUo=' 'sha256-JSiorDBl1O7OuU6OSYDA2KqtlWL2z6JdiPSoMblK2eo=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-gsqybRQwLWLieMwxcSHyP22bMS1cn2d0LSZcMwtvtsk=' 'sha256-t2Y7GT2Nvsg3lVCVzyo6k9/jO4On5ELgDwgXPBs3cFg=' 'sha256-NRZWBRgayuO1lcQiGpf9BrzxXEYgfIz3GM20EcITyHI=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-5D4wNA0gquvq7Sf61eBW89gB3HsUgFRodwfD+xqdJ1A=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-rk1tEqPINsoGRgCwen12cpcoXasuC27fzsuWLYZBRUo=' 'sha256-JSiorDBl1O7OuU6OSYDA2KqtlWL2z6JdiPSoMblK2eo=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-ZCcxGlDbaqcjinwZMrK81cy/cieXiuZ0zRwqKxRLX+Q=' 'sha256-t2Y7GT2Nvsg3lVCVzyo6k9/jO4On5ELgDwgXPBs3cFg=' 'sha256-NRZWBRgayuO1lcQiGpf9BrzxXEYgfIz3GM20EcITyHI=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; worker-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests">
 <style>
 :root{
   color-scheme:light dark;
@@ -8692,7 +8692,10 @@ function sanitizeIds(d) {
   const ids = (list, keys) => list.filter(isObj).map(x => { keys.forEach(k => { if (k === 'id' || x[k] !== undefined) x[k] = safeId(x[k]); }); return x; });
   d.accounts = ids(d.accounts, ['id']);
   d.cats = ids(d.cats, ['id', 'parent']);
-  d.txs = ids(d.txs, ['id', 'acc', 'cat', 'tr', 'rec', 'batch']);
+  d.txs = ids(d.txs, ['id', 'acc', 'cat', 'tr', 'batch']);
+  /* cheia de recurență e „id@AAAA-LL-ZZ”: '@' rămâne (nu ajunge în atribute HTML); repară cheile stricate de versiunile vechi */
+  const rids = new Set((Array.isArray(d.recs) ? d.recs : []).filter(isObj).map(r => safeId(r.id)));
+  d.txs.forEach(x => { if (x.rec === undefined) return; let k = x.rec ? String(x.rec).replace(/[^A-Za-z0-9_@-]/g, '_').slice(0, 80) : ''; const m = /^(.+)_(\d{4}-\d{2}-\d{2})$/.exec(k); if (m && rids.has(m[1])) k = m[1] + '@' + m[2]; x.rec = k; });
   d.rules = ids(d.rules, ['id', 'acc', 'cat']);
   d.recs = ids(d.recs, ['id', 'acc', 'cat']);
   d.profiles = ids(d.profiles, ['id']);
@@ -8706,6 +8709,27 @@ function sanitizeIds(d) {
   return d;
 }
 function setData(d) { D = d; reindex(); ver++; }
+/* dubluri din aceeași recurență și aceeași dată (toate în afară de prima) */
+function recDuplicates() { const seenRec = new Set(); return D.txs.filter(t => { if (!t.rec) return false; if (seenRec.has(t.rec)) return true; seenRec.add(t.rec); return false; }).map(t => t.id); }
+/* ce e în stocare, așa cum l-a citit sau scris fila aceasta: altă filă nu e suprascrisă pe tăcute */
+let seen = [null, null];
+const stored = () => [store.get(K.data), store.get(K.enc)];
+function stamp() { seen = stored(); }
+function stale() { const c = stored(); return c[0] !== seen[0] || c[1] !== seen[1]; }
+function conflict() { dirty = true; lastSaveOk = false; lastSaveErr = 'conflict'; listeners.forEach(fn => fn('conflict')); }
+async function reloadStored() {
+  const c = stored(); if (c[0] === seen[0] && c[1] === seen[1]) return 'same';
+  if (ENC) {
+    if (!c[1]) return 'mode';
+    const blob = JSON.parse(c[1]); if (blob.salt !== G.b64(ENC.salt)) return 'mode';
+    setData(migrate(JSON.parse(await G.decWith(ENC.key, blob.iv, blob.ct))));
+  } else {
+    if (c[1]) return 'mode';
+    setData(c[0] ? migrate(JSON.parse(c[0])) : emptyData());
+  }
+  seen = c; dirty = false; lastSaveOk = true; lastSaveErr = ''; return 'ok';
+}
+function keepMine() { stamp(); dirty = true; return flush(); }
 function commit(what) {
   ver++; reindex(); dirty = true;
   clearTimeout(saveTimer); saveTimer = setTimeout(flush, 350);
@@ -8713,6 +8737,7 @@ function commit(what) {
 }
 function flush() {
   clearTimeout(saveTimer); if (!dirty || !D) return saveChain;
+  if (!ENC && stale()) { conflict(); return saveChain; }
   dirty = false;
   const json = serialize();
   if (ENC) {
@@ -8721,12 +8746,13 @@ function flush() {
       try {
         const e = await G.encWith(key, json);
         const blob = { format: 'gospodar-enc', schema: 1, app: 'gospodar', kdf: 'PBKDF2-SHA256', iter, salt: G.b64(salt), iv: e.iv, ct: e.ct };
-        lastSaveOk = store.set(K.enc, JSON.stringify(blob)); lastSaveErr = lastSaveOk ? '' : 'quota';
+        if (stale()) { conflict(); return; }
+        lastSaveOk = store.set(K.enc, JSON.stringify(blob)); lastSaveErr = lastSaveOk ? '' : 'quota'; if (lastSaveOk) stamp();
       } catch (err) { lastSaveOk = false; lastSaveErr = String(err); }
       listeners.forEach(fn => fn('saved'));
     });
   } else {
-    lastSaveOk = store.set(K.data, json); lastSaveErr = lastSaveOk ? '' : 'quota';
+    lastSaveOk = store.set(K.data, json); lastSaveErr = lastSaveOk ? '' : 'quota'; if (lastSaveOk) stamp();
     saveChain = saveChain.then(() => { listeners.forEach(fn => fn('saved')); });
   }
   return saveChain;
@@ -9091,14 +9117,21 @@ function demoData() {
 /* ============ criptare: activare / dezactivare ============ */
 async function enableEncryption(pass) {
   const salt = crypto.getRandomValues(new Uint8Array(16)); const key = await G.deriveKey(pass, salt, G.PBKDF2_ITER);
-  ENC = { key, salt, iter: G.PBKDF2_ITER }; dirty = true; await flush(); store.del(K.data); return true;
+  const prev = ENC; ENC = { key, salt, iter: G.PBKDF2_ITER }; dirty = true; await flush();
+  if (!lastSaveOk) { ENC = prev; dirty = true; return false; } // nimic nu se șterge dacă scrierea a eșuat
+  store.del(K.data); stamp(); return true;
 }
-async function disableEncryption() { ENC = null; store.set(K.data, serialize()); store.del(K.enc); dirty = false; }
+async function disableEncryption() {
+  await saveChain;
+  if (stale()) { conflict(); return false; }
+  if (!store.set(K.data, serialize())) return false;
+  ENC = null; store.del(K.enc); stamp(); dirty = false; return true;
+}
 async function unlock(pass) {
   const raw = store.get(K.enc); if (!raw) return false;
   const blob = JSON.parse(raw);
   const r = await G.decryptBlob(blob, pass); // aruncă la parolă greșită
-  ENC = { key: r.key, salt: r.salt, iter: r.iter }; setData(migrate(JSON.parse(r.plain))); return true;
+  ENC = { key: r.key, salt: r.salt, iter: r.iter }; setData(migrate(JSON.parse(r.plain))); stamp(); return true;
 }
 function lock() { ENC = null; D = null; idx = null; }
 const isEncrypted = () => !!store.get(K.enc);
@@ -9106,17 +9139,17 @@ const isUnlockedEnc = () => !!ENC;
 
 /* ============ încărcare ============ */
 function loadPlain() {
-  const raw = store.get(K.data);
+  stamp(); const raw = store.get(K.data);
   if (!raw) { setData(emptyData()); return false; }
   try { setData(migrate(JSON.parse(raw))); return true; } catch (e) { setData(emptyData()); return 'corrupt'; }
 }
-function wipeAll() { store.del(K.data); store.del(K.enc); ENC = null; dirty = false; clearTimeout(saveTimer); setData(emptyData()); }
+function wipeAll() { store.del(K.data); store.del(K.enc); ENC = null; dirty = false; clearTimeout(saveTimer); setData(emptyData()); stamp(); }
 function replaceData(d) { setData(d); commit('all'); }
 const data = () => D;
 const verNow = () => ver;
 const saveStatus = () => ({ ok: lastSaveOk, err: lastSaveErr, storage: G.storageOk() });
 
-window.__S = { nid, emptyData, defaultCats, reindex, acc, cat, catKind, catRoot, catPath, catSubtree, txNorm, toBase, baseOfTx, pack, unpack, serialize, migrate, setData, commit, flush, whenSaved, onChange, addAccount, updateAccount, deleteAccount, addCat, updateCat, deleteCat, mkTx, addTx, updateTx, deleteTxs, addTransfer, updateTransfer, balances, getAgg, monthSummary, catSpent, monthsList, totalBase, merchantKey, topMerchants, ruleCompile, ruleMatch, firstRule, planRules, commitPlan, undoRules, hasRulesUndo, LEARN, learnSuggest, learnApply, undoLearn, forecast, existingKeyCounts, markDuplicates, importRows, undoBatch, recOccurrences, pendingRecs, postRecs, projectRecs, demoData, enableEncryption, disableEncryption, unlock, lock, isEncrypted, isUnlockedEnc, loadPlain, wipeAll, replaceData, data, verNow, saveStatus, getEnc: () => ENC, setEnc: e => { ENC = e; } };
+window.__S = { recDuplicates, reloadStored, keepMine, nid, emptyData, defaultCats, reindex, acc, cat, catKind, catRoot, catPath, catSubtree, txNorm, toBase, baseOfTx, pack, unpack, serialize, migrate, setData, commit, flush, whenSaved, onChange, addAccount, updateAccount, deleteAccount, addCat, updateCat, deleteCat, mkTx, addTx, updateTx, deleteTxs, addTransfer, updateTransfer, balances, getAgg, monthSummary, catSpent, monthsList, totalBase, merchantKey, topMerchants, ruleCompile, ruleMatch, firstRule, planRules, commitPlan, undoRules, hasRulesUndo, LEARN, learnSuggest, learnApply, undoLearn, forecast, existingKeyCounts, markDuplicates, importRows, undoBatch, recOccurrences, pendingRecs, postRecs, projectRecs, demoData, enableEncryption, disableEncryption, unlock, lock, isEncrypted, isUnlockedEnc, loadPlain, wipeAll, replaceData, data, verNow, saveStatus, getEnc: () => ENC, setEnc: e => { ENC = e; } };
 })();
 
 (() => {
@@ -10216,25 +10249,48 @@ U.ins.bkremind = el => { const m = bkRead(); m.remind = BK_CHOICES.includes(+el.
 function bkLastLine() { const m = bkRead(); return m.last ? t('bkr_last_line', { d: bkDateStr(m.last), e: ' (' + t(m.lastEnc ? 'bkr_enc' : 'bkr_plain') + ')' }) : t('bkr_last_none'); }
 S.onChange(w => { if (w !== 'saved') bkTouchMod(); });
 U.acts.exportallcsv = () => { U.download('gospodar-tranzactii-' + stamp() + '.csv', U.txCsv(D().txs.slice().sort((a, b) => a.date < b.date ? 1 : -1), G.getLang() === 'en' ? 'std' : 'ro'), 'text/csv;charset=utf-8'); };
+/* istoricul kit-ului (IndexedDB) ar păstra datele în clar */
+async function clearHistory() { try { if (window.FFF && FFF.history) await FFF.history.clear(); } catch (e) { /* */ } }
+Object.assign(G.DICT, {
+  err_save_full: ['Nu s-a putut salva: stocarea este plină sau datele s-au schimbat în altă filă. Nu s-a șters nimic. Exportați datele și eliberați spațiu.', 'Could not save: storage is full or the data changed in another tab. Nothing was deleted. Export your data and free up space.', 'Échec de l’enregistrement : stockage plein ou données modifiées dans un autre onglet. Rien n’a été effacé. Exportez vos données et libérez de l’espace.', 'Salvataggio non riuscito: memoria piena o dati modificati in un’altra scheda. Nulla è stato cancellato. Esporta i dati e libera spazio.', 'No se pudo guardar: almacenamiento lleno o datos cambiados en otra pestaña. No se ha borrado nada. Exporta los datos y libera espacio.', 'Não foi possível guardar: armazenamento cheio ou dados alterados noutro separador. Nada foi apagado. Exporte os dados e liberte espaço.', 'A mentés nem sikerült: a tárhely megtelt, vagy az adatok egy másik lapon módosultak. Semmi nem törlődött. Exportálja az adatokat, és szabadítson fel helyet.', 'Speichern fehlgeschlagen: Speicher voll oder Daten in einem anderen Tab geändert. Nichts wurde gelöscht. Daten exportieren und Platz schaffen.'],
+  tab_conflict_q: ['Datele au fost modificate în altă filă. Încărcați acea versiune? Modificările nesalvate de aici se pierd. Dacă anulați, se păstrează versiunea din această filă.', 'The data was changed in another tab. Load that version? Unsaved changes here will be lost. If you cancel, this tab’s version is kept.', 'Les données ont été modifiées dans un autre onglet. Charger cette version ? Les modifications non enregistrées ici seront perdues. Si vous annulez, la version de cet onglet est conservée.', 'I dati sono stati modificati in un’altra scheda. Caricare quella versione? Le modifiche non salvate qui andranno perse. Se annulli, resta la versione di questa scheda.', 'Los datos se modificaron en otra pestaña. ¿Cargar esa versión? Se perderán los cambios no guardados aquí. Si cancelas, se conserva la versión de esta pestaña.', 'Os dados foram alterados noutro separador. Carregar essa versão? As alterações não guardadas aqui perdem-se. Se cancelar, mantém-se a versão deste separador.', 'Az adatok egy másik lapon módosultak. Betölti azt a változatot? Az itteni nem mentett módosítások elvesznek. Mégse esetén ennek a lapnak a változata marad.', 'Die Daten wurden in einem anderen Tab geändert. Diese Version laden? Nicht gespeicherte Änderungen hier gehen verloren. Bei Abbruch bleibt die Version dieses Tabs.'],
+  rec_dups_q: ['Există {n} tranzacții recurente înregistrate de două ori (aceeași scadență). Le ștergeți pe cele în plus?', 'There are {n} recurring transactions recorded twice (same due date). Delete the extra ones?', '{n} opérations récurrentes sont enregistrées en double (même échéance). Supprimer les doublons ?', 'Ci sono {n} movimenti ricorrenti registrati due volte (stessa scadenza). Eliminare i doppioni?', 'Hay {n} movimientos recurrentes registrados dos veces (mismo vencimiento). ¿Eliminar los sobrantes?', 'Há {n} movimentos recorrentes registados duas vezes (mesmo vencimento). Eliminar os duplicados?', '{n} ismétlődő tétel kétszer szerepel (azonos esedékesség). Törli a fölöslegeseket?', '{n} wiederkehrende Buchungen sind doppelt erfasst (gleiche Fälligkeit). Die überzähligen löschen?']
+});
+let asking = false;
+async function syncTabs() {
+  if (!D() || !$('lock').hidden) return;
+  let r; try { r = await S.reloadStored(); } catch (e) { return; }
+  if (r === 'mode') location.reload(); else if (r === 'ok') { U._sorted = null; U.sel.clear(); U.updateHeader(); U.render(); }
+}
+async function resolveConflict() {
+  if (asking) return; asking = true;
+  if (await confirmDlg(t('tab_conflict_q'))) location.reload(); else await S.keepMine();
+  asking = false;
+}
+window.addEventListener('storage', e => { if (e.key !== null && e.key !== K.data && e.key !== K.enc) return; if (S.saveStatus().err !== 'conflict') S.whenSaved().then(() => { if (S.saveStatus().err !== 'conflict') syncTabs(); }); });
+S.onChange(w => { if (w === 'conflict') resolveConflict(); });
 U.acts.wipe = async () => {
   if (!(await confirmDlg(t('wipe_q'), { danger: true, ok: t('wipe') }))) return;
-  S.wipeAll(); store.del(K.backup); U.sel.clear(); U.imp.rows = []; U.imp.built = []; U.imp.info = null; toast(t('wiped')); U.go('dash', false); U.updateHeader();
+  S.wipeAll(); store.del(K.backup); await clearHistory(); U.sel.clear(); U.imp.rows = []; U.imp.built = []; U.imp.info = null; toast(t('wiped')); U.go('dash', false); U.updateHeader();
 };
 
 /* ---------- criptare ---------- */
 U.acts.encon = async () => {
   const p = await askPassword(t('enc_enable'), true, `<p class="note warn" id="enc-warn">${esc(t('pw_lost_warn'))}</p><label class="chk"><input type="checkbox" id="enc-ack" name="ack" required> ${esc(t('pw_lost_ack'))}</label>`); if (!p) return;
-  await S.enableEncryption(p); toast(t('enc_enabled')); U.updateHeader(); U.render();
+  if (!(await S.enableEncryption(p))) return toast(t('err_save_full'));
+  await clearHistory(); toast(t('enc_enabled')); U.updateHeader(); U.render();
 };
 U.acts.encoff = async () => {
   if (!(await confirmDlg(t('enc_disable_q'), { danger: true, ok: t('enc_disable') }))) return;
-  await S.disableEncryption(); toast(t('enc_disabled')); U.updateHeader(); U.render();
+  if (!(await S.disableEncryption())) return toast(t('err_save_full'));
+  toast(t('enc_disabled')); U.updateHeader(); U.render();
 };
 U.acts.encchange = async () => {
   const cur = await askPassword(t('enc_current'), false); if (!cur) return;
   try { await G.decryptBlob(JSON.parse(store.get(K.enc)), cur); } catch (e) { return toast(t('err_pw_wrong')); }
   const p = await askPassword(t('enc_change'), true, `<p class="note warn">${esc(t('pw_lost_warn'))}</p>`); if (!p) return;
-  await S.enableEncryption(p); toast(t('enc_changed'));
+  if (!(await S.enableEncryption(p))) return toast(t('err_save_full'));
+  await clearHistory(); toast(t('enc_changed'));
 };
 U.ins.autolock = el => { const m = Math.max(0, Math.min(240, parseInt(el.value, 10) || 0)); D().settings.autolock = m; S.commit('set'); armAutolock(); };
 U.acts.lock = () => lockNow();
@@ -10290,6 +10346,8 @@ function buildNav() {
 function startApp() {
   buildNav(); applyI18n(); U.go('dash', false); U.updateHeader(); armAutolock();
   const st = D(); const pend = S.pendingRecs(today());
+  const dups = S.recDuplicates();
+  if (dups.length) confirmDlg(t('rec_dups_q', { n: dups.length }), { danger: true }).then(ok => { if (ok) { S.deleteTxs(dups); U.render(); } });
 }
 function init() {
   G.loadDict(window.__DICT_RAW); delete window.__DICT_RAW;
@@ -10299,7 +10357,7 @@ function init() {
   const ls = $('langSel'); ls.innerHTML = Object.entries(LANG_NAMES).map(([k, v]) => `<option value="${k}">${v}</option>`).join(''); ls.addEventListener('change', () => setLang(ls.value));
   $('themeBtn').addEventListener('click', () => { setTheme(theme === 'auto' ? 'light' : theme === 'light' ? 'dark' : 'auto'); if (U.view === 'set') U.render(); });
   $('lockForm').addEventListener('submit', doUnlock);
-  $('lockWipe').addEventListener('click', async () => { if (await confirmDlg(t('lock_wipe_q'), { danger: true, ok: t('wipe') })) { S.wipeAll(); store.del(K.backup); $('lock').hidden = true; $('appwrap').hidden = false; document.body.classList.remove('locked'); startApp(); U.updateHeader(); } });
+  $('lockWipe').addEventListener('click', async () => { if (await confirmDlg(t('lock_wipe_q'), { danger: true, ok: t('wipe') })) { S.wipeAll(); store.del(K.backup); await clearHistory(); $('lock').hidden = true; $('appwrap').hidden = false; document.body.classList.remove('locked'); startApp(); U.updateHeader(); } });
   $('lockBtn').addEventListener('click', lockNow);
   $('quickBtn').addEventListener('click', () => U.openQuick());
   buildNav(); applyI18n();
