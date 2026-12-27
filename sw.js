@@ -1,6 +1,6 @@
 /* fff-pwa v1 · generat de fff-kit/pwa/pwa.mjs · fără cereri externe, fără importScripts */
 'use strict';
-var SLUG = "gospodar", VERSION = "2.5.1";
+var SLUG = "gospodar", VERSION = "2.5.2";
 var PREFIX = 'fff-' + SLUG + '-', CACHE = PREFIX + VERSION + '.u30e331bc';   // versiunea nu conține '-', deci sufixul de după ultimul '-' e versiunea
 var SHELL = ['./manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
